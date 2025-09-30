@@ -43,17 +43,17 @@ public class CapacitorReferrer {
                         }
                         break;
                     case InstallReferrerClient.InstallReferrerResponse.FEATURE_NOT_SUPPORTED:
-                        Logger.error("CapacitorReferrer", "Install Referrer not supported");
+                        Logger.error("CapacitorReferrer", "Install Referrer not supported", null);
                         referrerClient.endConnection();
                         callback.onError("Install Referrer API not supported on this device");
                         break;
                     case InstallReferrerClient.InstallReferrerResponse.SERVICE_UNAVAILABLE:
-                        Logger.error("CapacitorReferrer", "Play Store service unavailable");
+                        Logger.error("CapacitorReferrer", "Play Store service unavailable", null);
                         referrerClient.endConnection();
                         callback.onError("Play Store service is unavailable");
                         break;
                     default:
-                        Logger.error("CapacitorReferrer", "Unknown response code: " + responseCode);
+                        Logger.error("CapacitorReferrer", "Unknown response code: " + responseCode, null);
                         referrerClient.endConnection();
                         callback.onError("Unknown error occurred (code: " + responseCode + ")");
                         break;
